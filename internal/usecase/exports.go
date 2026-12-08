@@ -18,21 +18,32 @@ type ExportTable struct {
 	Rows   [][]any
 }
 
-// exportColumns collects the columns in the order they first appear, so that
-// sessions of different bank versions or templates share one header.
+// exportColumns collects the columns of sessions of different bank versions or
+// templates into one header. A new column goes right after the column that
+// came before it in the same session, so a short template seen first does not
+// break the order of the bank.
 type exportColumns struct {
 	keys  []string
 	names map[string]string
+	last  string
 }
+
+// next starts the columns of the next session.
+func (c *exportColumns) next() { c.last = "" }
 
 func (c *exportColumns) add(key, name string) {
 	if c.names == nil {
 		c.names = map[string]string{}
 	}
 	if _, seen := c.names[key]; !seen {
-		c.keys = append(c.keys, key)
+		at := 0
+		if c.last != "" {
+			at = slices.Index(c.keys, c.last) + 1
+		}
+		c.keys = slices.Insert(c.keys, at, key)
 		c.names[key] = name
 	}
+	c.last = key
 }
 
 func roundTwo(value float64) float64 { return math.Round(value*100) / 100 }
@@ -108,6 +119,7 @@ func (a *Service) ExportTestTable(teacherID, group string, all bool) (ExportTabl
 	rows := []map[string]any{}
 	for _, s := range sessions {
 		row := map[string]any{}
+		columns.next()
 		slice := a.testSlice(s)
 		portrait := a.TestPortrait(s)
 		levels := map[string]string{}

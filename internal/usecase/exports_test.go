@@ -2,6 +2,7 @@ package usecase
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 	"vucdiagnostic/internal/domain/model"
 )
@@ -91,5 +92,18 @@ func TestExportPotentialTableTakesTheLatestAutobiography(t *testing.T) {
 	}
 	if one, _ := s.ExportPotentialTable(first.OwnerID, "102"); len(one.Rows) != 1 {
 		t.Fatalf("platoon 102: %v", one.Rows)
+	}
+}
+
+func TestExportColumnsKeepTheOrderOfEverySession(t *testing.T) {
+	c := exportColumns{}
+	for _, session := range [][]string{{"a", "c"}, {"a", "b", "c", "d"}, {"x", "a"}} {
+		c.next()
+		for _, key := range session {
+			c.add(key, key)
+		}
+	}
+	if got := strings.Join(c.keys, ""); got != "xabcd" {
+		t.Fatalf("columns: %s", got)
 	}
 }
