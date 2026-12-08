@@ -56,6 +56,7 @@
             essay: () => go('essay'),
             management: () => go('platoons'),
             progress: () => go('progress'),
+            exports: () => go('exports'),
             model: () => go('model')
         };
         const card = (to, picture, emblem, value, title, note) => `<button type="button" class="metric-link" data-go="${to}"><img class="metric-picture" src="/assets/images/reference/${picture}.jpg" alt=""><span class="metric-emblem">${icon(emblem)}</span><strong>${esc(value)}</strong><span class="metric-title">${esc(title)}</span><small class="metric-note">${esc(note)}</small></button>`;
@@ -68,7 +69,7 @@
             root.innerHTML = `<header class="page-heading"><div><div class="eyebrow">Кабинет преподавателя</div><h1>Главная</h1><p>Выберите карточку: внутри — следующий шаг, назад — по строке пути вверху.</p><p class="home-motto">«Знание · Ответственность · Служение»</p></div></header>
    <div id="overview-error" role="alert"></div>
    <div class="dashboard-metrics home-cards">${card('platoons', 'card-upbringing', 'users', platoons.filter(Boolean).length, 'Взвода', 'Состав и общее по взводу')}${card('autobiography', 'card-study', 'file', `${autobiography.done} / ${autobiography.total}`, 'Автобиография', 'Сдано анкет')}${card('testing', 'card-daily', 'target', `${test.done} / ${test.total}`, 'Диагностическое тестирование', 'Пройдено тестирований')}${card('essay', 'card-knowledge', 'book', essay ? `${essay.done} / ${essay.total}` : '—', 'Эссе', 'Сдано эссе · автобиографическая память')}</div>
-   <div class="path-tiles home-tiles">${tile('students', 'graduation', 'Студенты', `${students.length} · поиск по фамилии`)}${tile('management', 'shield', 'Управление взводом', 'Взводы, приглашения, выпуски')}${tile('progress', 'check-circle', 'Прохождение', `Пройдено назначений ${all.done} из ${all.total}`)}${tile('model', 'book-open', 'Модель и методика', 'Назначение и расчёт диагностики')}</div>`;
+   <div class="path-tiles home-tiles">${tile('students', 'graduation', 'Студенты', `${students.length} · поиск по фамилии`)}${tile('management', 'shield', 'Управление взводом', 'Взводы, приглашения, выпуски')}${tile('progress', 'check-circle', 'Прохождение', `Пройдено назначений ${all.done} из ${all.total}`)}${tile('exports', 'folder', 'Выгрузки', 'Таблицы по студентам в Excel')}${tile('model', 'book-open', 'Модель и методика', 'Назначение и расчёт диагностики')}</div>`;
             root.querySelectorAll('[data-go]').forEach(b => b.onclick = () => routes[b.dataset.go]());
         }
 
