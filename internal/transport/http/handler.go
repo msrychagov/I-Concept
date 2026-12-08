@@ -30,6 +30,7 @@ func New(service *usecase.Service, files fs.FS, config Config) *Handler {
 	h.mux.HandleFunc("/autobiography", func(w http.ResponseWriter, r *http.Request) { h.serveAsset(w, "pages/form.html") })
 	h.mux.HandleFunc("/essay", func(w http.ResponseWriter, r *http.Request) { h.serveAsset(w, "pages/form.html") })
 	h.mux.HandleFunc("/autobiography/print", func(w http.ResponseWriter, r *http.Request) { h.serveAsset(w, "pages/autobiography-print.html") })
+	h.mux.HandleFunc("/autobiography/questionnaire", func(w http.ResponseWriter, r *http.Request) { h.serveAsset(w, "pages/questionnaire-print.html") })
 	h.mux.HandleFunc("/assets/", h.asset)
 	h.apiRoutes()
 	h.mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
