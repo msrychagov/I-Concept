@@ -172,7 +172,7 @@ func paperQuestionnaire(form model.Form, account model.Account, submission model
 		item.Fields = relativeFields(list[0], home)
 		return item
 	}
-	items = append(items, QuestionnaireItem{Number: "7", Title: "Сведения о родственниках"},
+	items = append(items, QuestionnaireItem{Number: "7", Title: "Сведения о родственниках", Fields: []QuestionnaireField{}},
 		parent("а", "Отец", father), parent("б", "Мать", mother))
 	if len(others) == 0 {
 		items = append(items, QuestionnaireItem{Number: "в", Title: "Близкий родственник", Fields: []QuestionnaireField{{Label: "Степень родства"}, {Label: "Фамилия, имя, отчество"}, {Label: "Дата рождения"}, {Label: "Адрес проживания", Note: "полностью, с указанием индекса"}}})

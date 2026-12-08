@@ -1821,3 +1821,17 @@ textarea {
     margin-top: auto;
     align-self: flex-start
 }
+
+@media (max-width: 740px) {
+    .exports-tiles .path-tile .metric-emblem {
+        grid-row: auto
+    }
+
+    .exports-tiles .path-tile small, .exports-tiles .path-tile .button {
+        grid-column: 1 / -1
+    }
+
+    .exports-tiles .path-tile .button {
+        margin-top: 10px
+    }
+}

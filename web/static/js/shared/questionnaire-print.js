@@ -15,12 +15,12 @@
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[c]);
 
-    const field = f => `<span class="q-field${f.value ? '' : ' q-blank'}"><span class="q-label">${esc(f.label)}${f.note ? ` <small>(${esc(f.note)})</small>` : ''}:</span><span class="q-line">${esc(f.value)}</span>${f.choices ? `<span class="q-choices">${esc(f.choices)}</span>` : ''}</span>`;
+    const field = f => `<span class="q-field${f.value ? '' : ' q-blank'}"><span class="q-label">${esc(f.label)}${f.note ? ` <small>(${esc(f.note)})</small>` : ''}:</span><span class="q-line">${esc(f.value)}</span>${f.choices && !f.value ? `<span class="q-choices">${esc(f.choices)}</span>` : ''}</span>`;
 
     function item(i) {
         const lettered = /^[а-я]$/.test(i.number);
         const head = lettered ? `${esc(i.number)}) ${esc(i.title)}` : `${esc(i.number)}.${i.title ? ' ' + esc(i.title) + ':' : ''}`;
-        return `<div class="q-item${lettered ? ' q-part' : ''}"><span class="q-number">${head}</span>${i.fields.map(field).join('')}</div>`;
+        return `<div class="q-item${lettered ? ' q-part' : ''}"><span class="q-number">${head}</span>${(i.fields || []).map(field).join('')}</div>`;
     }
 
     function draw(d) {

@@ -79,6 +79,11 @@ func TestQuestionnaireFilledFromTheAutobiography(t *testing.T) {
 	if vk := got["8. Военный комиссариат, в котором состоите (состояли) на воинском учёте по месту постоянной регистрации"]; !strings.Contains(vk, "города Дзержинска") || !strings.Contains(vk, "до поступления в университет — Пресненского района") {
 		t.Errorf("commissariat: %q", vk)
 	}
+	for _, item := range q.Items {
+		if item.Fields == nil {
+			t.Errorf("item %s has null fields", item.Number)
+		}
+	}
 	if q.Date != "15.09.2024" || q.Surname != "Соколов" {
 		t.Errorf("date and surname: %q %q", q.Date, q.Surname)
 	}
