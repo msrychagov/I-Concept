@@ -25,10 +25,11 @@ window.autobiographyWindow = (() => {
 
     // The sheet of the print page (/autobiography/print) inside the window: the
     // frame grows with the sheet, «Печать» prints only the sheet.
-    function sheet(pane, id) {
+    // The questionnaire of the center (/autobiography/questionnaire) is shown the same way.
+    function sheet(pane, id, page = '/autobiography/print', title = 'Автобиография для печати') {
         if (pane.firstElementChild) return;
-        const url = '/autobiography/print?id=' + encodeURIComponent(id);
-        pane.innerHTML = `<div class="toolbar sheet-actions"><button type="button" data-print>Печать</button><a class="button secondary" href="${url}" target="_blank" rel="noopener">Открыть отдельно</a></div><iframe class="sheet-frame" src="${url}&embed=1" title="Автобиография для печати"></iframe>`;
+        const url = page + '?id=' + encodeURIComponent(id);
+        pane.innerHTML = `<div class="toolbar sheet-actions"><button type="button" data-print>Печать</button><a class="button secondary" href="${url}" target="_blank" rel="noopener">Открыть отдельно</a></div><iframe class="sheet-frame" src="${url}&embed=1" title="${title}"></iframe>`;
         const frame = pane.querySelector('iframe');
         frame.addEventListener('load', () => {
             const page = frame.contentDocument?.documentElement;
@@ -45,13 +46,13 @@ window.autobiographyWindow = (() => {
         try {
             const d = await api('/submissions/' + encodeURIComponent(id));
             const s = d.submission, who = d.student;
-            // Two buttons (decided 6 November 2026 after the supervisor): «Вывод» —
+            // Buttons (decided 6 November 2026 after the supervisor; «Анкета» — 8 December): «Вывод» —
             // the conclusion, the potential and the answers folded; «Автобиография» —
             // the sheet for the personal file as it is printed.
             show(dialog, `<div class="section-title"><div><h2>${esc(who?.name || 'Студент')}</h2><p>Взвод ${esc(who?.platoon || '')} · ${esc(d.form.title)}${s.completed ? ' · сдана ' + fmtDate(s.completedAt) : ''}</p></div><button class="secondary" data-close>Закрыть</button></div>${window.sliceBar(slices, id, esc)}
-   <div class="toolbar autobiography-switch" role="group" aria-label="Что показать"><button type="button" data-show="conclusion" aria-pressed="true">Вывод</button><button type="button" class="secondary" data-show="sheet" aria-pressed="false" ${s.completed ? '' : 'disabled title="Появится после сдачи"'}>Автобиография</button></div>
+   <div class="toolbar autobiography-switch" role="group" aria-label="Что показать"><button type="button" data-show="conclusion" aria-pressed="true">Вывод</button><button type="button" class="secondary" data-show="sheet" aria-pressed="false" ${s.completed ? '' : 'disabled title="Появится после сдачи"'}>Автобиография</button><button type="button" class="secondary" data-show="questionnaire" aria-pressed="false" ${s.completed ? '' : 'disabled title="Появится после сдачи"'}>Анкета</button></div>
    <div data-pane="conclusion">${s.completed ? '' : `<p class="draft-note">Не сдана: заполнено разделов ${d.progress.complete.length} из ${d.progress.total}. Показан черновик. Вывод, потенциал и автобиография для печати появятся после сдачи.</p>`}<div id="portrait-box">${conclusionHtml(d, esc)}</div><details class="answers-fold" ${s.completed ? '' : 'open'}><summary>Ответы анкеты</summary>${window.formView.answers(d.form, s, esc)}</details></div>
-   <div data-pane="sheet" hidden></div>`);
+   <div data-pane="sheet" hidden></div><div data-pane="questionnaire" hidden></div>`);
             dialog.querySelectorAll('[data-show]').forEach(b => b.onclick = () => {
                 dialog.querySelectorAll('[data-show]').forEach(x => {
                     const on = x === b;
@@ -60,6 +61,7 @@ window.autobiographyWindow = (() => {
                 });
                 dialog.querySelectorAll('[data-pane]').forEach(pane => pane.hidden = pane.dataset.pane !== b.dataset.show);
                 if (b.dataset.show === 'sheet') sheet(dialog.querySelector('[data-pane="sheet"]'), s.id);
+                if (b.dataset.show === 'questionnaire') sheet(dialog.querySelector('[data-pane="questionnaire"]'), s.id, '/autobiography/questionnaire', 'Анкета ВУЦ');
             });
             window.sliceBar.bind(dialog, slices, next => open({dialog, api, esc, id: next, slices}));
         } catch (err) {
