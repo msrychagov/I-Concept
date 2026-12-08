@@ -81,6 +81,8 @@ func (h *Handler) apiRoutes() {
 	h.mux.HandleFunc("PUT /api/v1/sessions/{id}/plan", h.teacherOnly(h.updatePlan))
 	h.mux.HandleFunc("GET /api/v1/reports/groups", h.teacherOnly(h.groupReport))
 	h.mux.HandleFunc("GET /api/v1/exports/answers.csv", h.teacherOnly(h.exportCSV))
+	h.mux.HandleFunc("GET /api/v1/exports/test.xlsx", h.teacherOnly(h.exportTestXLSX))
+	h.mux.HandleFunc("GET /api/v1/exports/potential.xlsx", h.teacherOnly(h.exportPotentialXLSX))
 	h.mux.HandleFunc("GET /api/v1/openapi.json", h.openapi)
 	h.mux.HandleFunc("GET /swagger/{$}", func(w http.ResponseWriter, r *http.Request) { h.serveAsset(w, "pages/swagger.html") })
 	// Keep unknown API paths inside the API (never fall through to an HTML page).

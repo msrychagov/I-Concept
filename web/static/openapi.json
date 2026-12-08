@@ -4288,6 +4288,133 @@
         ]
       }
     },
+    "/exports/test.xlsx": {
+      "get": {
+        "operationId": "exportTestXLSX",
+        "tags": [
+          "Экспорт"
+        ],
+        "summary": "Результаты теста в Excel",
+        "security": [
+          {
+            "teacherCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Книга Excel.",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется вход.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сохранения данных.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Строка — студент: средние по показателям, баллы и уровни методик, уровни компонентов и видов деятельности. По последнему завершённому тестированию каждого студента; с all=1 — по каждому тестированию.",
+        "parameters": [
+          {
+            "name": "group",
+            "in": "query",
+            "required": false,
+            "description": "Номер взвода; без параметра — все взводы.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "all",
+            "in": "query",
+            "required": false,
+            "description": "1 — все тестирования, а не только последнее.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/exports/potential.xlsx": {
+      "get": {
+        "operationId": "exportPotentialXLSX",
+        "tags": [
+          "Экспорт"
+        ],
+        "summary": "Потенциал из автобиографии в Excel",
+        "security": [
+          {
+            "teacherCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Книга Excel.",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется вход.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сохранения данных.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Строка — студент: уровни потенциала по шести направлениям по последней сданной автобиографии.",
+        "parameters": [
+          {
+            "name": "group",
+            "in": "query",
+            "required": false,
+            "description": "Номер взвода; без параметра — все взводы.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
     "/openapi.json": {
       "get": {
         "operationId": "getOpenAPI",

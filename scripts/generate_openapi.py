@@ -171,8 +171,14 @@ methods=endpoint('/reports/methods','get','getMethodsSummary','Результа�
 methods.setdefault('parameters',[]).append({'name':'group','in':'query','required':False,'description':'Номер взвода; без него — все взводы.','schema':string()})
 endpoint('/exports/answers.csv','get','exportAnswersCSV','Экспорт','Экспорт ответов в CSV')
 paths['/exports/answers.csv']['get']['responses']['200']={'description':'CSV с ответами.','headers':{'Content-Disposition':{'schema':string(),'description':'attachment; filename="vuc-answers.csv"'}},'content':{'text/csv':{'schema':string()}}}
-for path in ['/reports/groups','/exports/answers.csv']:
+xlsxType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+endpoint('/exports/test.xlsx','get','exportTestXLSX','Экспорт','Результаты теста в Excel',description='Строка — студент: средние по показателям, баллы и уровни методик, уровни компонентов и видов деятельности. По последнему завершённому тестированию каждого студента; с all=1 — по каждому тестированию.')
+paths['/exports/test.xlsx']['get']['responses']['200']={'description':'Книга Excel.','content':{xlsxType:{'schema':string(format='binary')}}}
+endpoint('/exports/potential.xlsx','get','exportPotentialXLSX','Экспорт','Потенциал из автобиографии в Excel',description='Строка — студент: уровни потенциала по шести направлениям по последней сданной автобиографии.')
+paths['/exports/potential.xlsx']['get']['responses']['200']={'description':'Книга Excel.','content':{xlsxType:{'schema':string(format='binary')}}}
+for path in ['/reports/groups','/exports/answers.csv','/exports/test.xlsx','/exports/potential.xlsx']:
     paths[path]['get']['parameters']=[{'name':'group','in':'query','required':False,'description':'Номер взвода; без параметра — все взводы.','schema':string()}]
+paths['/exports/test.xlsx']['get']['parameters'].append({'name':'all','in':'query','required':False,'description':'1 — все тестирования, а не только последнее.','schema':string()})
 endpoint('/openapi.json','get','getOpenAPI','Документация','Описание OpenAPI',{'type':'object','additionalProperties':True},auth='auth')
 S['Bank']['properties']['instructions']={'type':'object','additionalProperties':string()}
 S['Survey']['properties']['instructions']={'type':'object','additionalProperties':string()}
