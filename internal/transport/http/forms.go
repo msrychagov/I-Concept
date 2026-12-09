@@ -88,3 +88,11 @@ func (h *Handler) formOwnAutobiography(w http.ResponseWriter, r *http.Request) {
 	value, err := h.service.OwnAutobiographyText(loginToken(r, "student"), r.PathValue("id"))
 	h.respond(w, value, err)
 }
+func (h *Handler) formQuestionnaire(w http.ResponseWriter, r *http.Request) {
+	value, err := h.service.QuestionnaireFor(h.teacherID(r), r.PathValue("id"))
+	h.respond(w, value, err)
+}
+func (h *Handler) formOwnQuestionnaire(w http.ResponseWriter, r *http.Request) {
+	value, err := h.service.OwnQuestionnaire(loginToken(r, "student"), r.PathValue("id"))
+	h.respond(w, value, err)
+}

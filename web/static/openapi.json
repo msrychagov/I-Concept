@@ -4288,6 +4288,133 @@
         ]
       }
     },
+    "/exports/test.xlsx": {
+      "get": {
+        "operationId": "exportTestXLSX",
+        "tags": [
+          "Экспорт"
+        ],
+        "summary": "Результаты теста в Excel",
+        "security": [
+          {
+            "teacherCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Книга Excel.",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется вход.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сохранения данных.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Строка — студент: средние по показателям, баллы и уровни методик, уровни компонентов и видов деятельности. По последнему завершённому тестированию каждого студента; с all=1 — по каждому тестированию.",
+        "parameters": [
+          {
+            "name": "group",
+            "in": "query",
+            "required": false,
+            "description": "Номер взвода; без параметра — все взводы.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "all",
+            "in": "query",
+            "required": false,
+            "description": "1 — все тестирования, а не только последнее.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/exports/potential.xlsx": {
+      "get": {
+        "operationId": "exportPotentialXLSX",
+        "tags": [
+          "Экспорт"
+        ],
+        "summary": "Потенциал из автобиографии в Excel",
+        "security": [
+          {
+            "teacherCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Книга Excel.",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется вход.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сохранения данных.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Строка — студент: уровни потенциала по шести направлениям по последней сданной автобиографии.",
+        "parameters": [
+          {
+            "name": "group",
+            "in": "query",
+            "required": false,
+            "description": "Номер взвода; без параметра — все взводы.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
     "/openapi.json": {
       "get": {
         "operationId": "getOpenAPI",
@@ -5849,6 +5976,142 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AutobiographyText"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется вход.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сохранения данных.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Только своя сданная автобиография; иначе 404.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/submissions/{id}/questionnaire": {
+      "get": {
+        "operationId": "getQuestionnaire",
+        "tags": [
+          "Анкеты"
+        ],
+        "summary": "Анкета по бланку ВУЦ",
+        "security": [
+          {
+            "teacherCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaperQuestionnaire"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется вход.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сохранения данных.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Только сданная автобиография по своему назначению; иначе 404.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/students/me/submissions/{id}/questionnaire": {
+      "get": {
+        "operationId": "getOwnQuestionnaire",
+        "tags": [
+          "Анкеты"
+        ],
+        "summary": "Своя анкета по бланку ВУЦ",
+        "security": [
+          {
+            "studentCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaperQuestionnaire"
                 }
               }
             }
@@ -10606,6 +10869,82 @@
           "surname"
         ],
         "description": "Автобиография для личного дела: текст бумажного бланка от первого лица, который программа собирает по шаблону из ответов сданной автобиографии. Заново при каждом запросе, в базе не хранится; языковая модель не участвует."
+      },
+      "QuestionnaireField": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "description": "Пусто — строка для записи от руки."
+          },
+          "note": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "string",
+            "description": "Варианты, которые студент подчёркивает от руки."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "value"
+        ]
+      },
+      "QuestionnaireItem": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "description": "Номер пункта бланка или буква части пункта 7."
+          },
+          "title": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuestionnaireField"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "fields"
+        ]
+      },
+      "PaperQuestionnaire": {
+        "type": "object",
+        "properties": {
+          "student": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuestionnaireItem"
+            }
+          },
+          "date": {
+            "type": "string",
+            "description": "День сдачи автобиографии по Москве, «15.09.2024»."
+          },
+          "surname": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "student",
+          "items",
+          "date",
+          "surname"
+        ],
+        "description": "Анкета ВУЦ по бумажному бланку, заполненная из сданной автобиографии и учётной записи. Чего в автобиографии нет (СНИЛС, ИНН, должность во взводе, № группы, гражданство, категория годности, военкомат по временной регистрации), остаётся пустой строкой. Заново при каждом запросе, в базе не хранится."
       }
     },
     "securitySchemes": {

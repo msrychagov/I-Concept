@@ -768,3 +768,11 @@
         width: auto
     }
 }
+
+/* Запрет копирования вопросов (shared/no-copy.js) */
+html.no-copy body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.no-copy input, html.no-copy textarea, html.no-copy select, html.no-copy [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+@media print {
+    html.no-copy body > * { display: none !important; }
+    html.no-copy body::before { content: "Печать вопросов недоступна."; display: block; padding: 2cm; font: 14pt serif; }
+}

@@ -1798,3 +1798,40 @@ textarea {
         display: none
     }
 }
+
+/* Пять плиток главной (с «Выгрузками», 8 декабря 2026) */
+@media (min-width: 1151px) {
+    .home-tiles {
+        grid-template-columns: repeat(5, minmax(0, 1fr))
+    }
+}
+
+@media (min-width: 741px) and (max-width: 1150px) {
+    .home-tiles .path-tile:last-child:nth-child(odd) {
+        grid-column: span 2
+    }
+}
+
+.exports-tiles .path-tile {
+    text-decoration: none;
+    color: inherit
+}
+
+.exports-tiles .path-tile .button {
+    margin-top: auto;
+    align-self: flex-start
+}
+
+@media (max-width: 740px) {
+    .exports-tiles .path-tile .metric-emblem {
+        grid-row: auto
+    }
+
+    .exports-tiles .path-tile small, .exports-tiles .path-tile .button {
+        grid-column: 1 / -1
+    }
+
+    .exports-tiles .path-tile .button {
+        margin-top: 10px
+    }
+}

@@ -164,3 +164,73 @@ body.embedded .sheet {
         text-align: justify;
     }
 }
+
+/* The questionnaire of the center (questionnaire-print.js): the lines of the
+   paper form, filled or blank to write by hand. */
+.questionnaire {
+    font-size: 11pt;
+}
+
+.questionnaire .q-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25em 1em;
+    margin: 0 0 .45em;
+    break-inside: avoid;
+}
+
+.questionnaire .q-part {
+    margin-left: 1.2em;
+}
+
+.questionnaire .q-number {
+    font-weight: bold;
+}
+
+.questionnaire .q-item > .q-number:only-child {
+    margin-top: .3em;
+}
+
+.questionnaire .q-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 .4em;
+    flex: 1 1 14em;
+    min-width: 0;
+}
+
+.questionnaire .q-label {
+    font-weight: bold;
+}
+
+.questionnaire .q-label small {
+    font-weight: normal;
+    font-size: 8.5pt;
+}
+
+.questionnaire .q-line {
+    flex: 1 1 8em;
+    min-width: 6em;
+    min-height: 1.3em;
+    border-bottom: 1px solid var(--ink);
+    padding: 0 .2em;
+    overflow-wrap: anywhere;
+}
+
+.questionnaire .q-blank .q-line {
+    min-width: 10em;
+}
+
+.questionnaire .q-choices {
+    flex-basis: 100%;
+    font-size: 9.5pt;
+    color: var(--muted);
+}
+
+@media print {
+    .questionnaire {
+        font-size: 11pt;
+    }
+}

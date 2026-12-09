@@ -23,6 +23,7 @@
         profiles: 'Диагностическое тестирование',
         platoons: 'Управление взводом',
         progress: 'Прохождение',
+        exports: 'Выгрузки',
         model: 'Модель и методика',
         settings: 'Настройки'
     };
@@ -177,6 +178,8 @@
                 return window.teacherPlatoons({view: section, api, esc});
             case 'progress':
                 return window.teachingProgress({view: section, api, esc});
+            case 'exports':
+                return window.teacherExports({view: section, api, esc});
             case 'model':
                 return window.teacherMethodology({view: section, state, esc});
             case 'people':
